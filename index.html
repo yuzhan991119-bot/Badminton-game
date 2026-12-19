@@ -402,8 +402,6 @@ syncOrientationGate();
 
 // Older iOS Safari may still dispatch touch gestures despite viewport restrictions.
 document.addEventListener('touchstart',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
-let lastTouchEnd=0;
-document.addEventListener('touchend',e=>{const now=Date.now();if(now-lastTouchEnd<=320)e.preventDefault();lastTouchEnd=now},{passive:false});
 
 function readIn(){let x=(keys.d||keys.ArrowRight?1:0)-(keys.a||keys.ArrowLeft?1:0)+JI.x,z=(keys.s||keys.ArrowDown?1:0)-(keys.w||keys.ArrowUp?1:0)+JI.z;const m=Math.hypot(x,z);if(m>1){x/=m;z/=m}if(m<.12){x=z=0}IN.x=x;IN.z=z}
 /* ---------- 選單 ---------- */
